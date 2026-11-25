@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>OrbitChat — Browser Chat</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="brand"><div class="mark">O</div><div><strong>OrbitChat</strong><small>ONE ROOM. EVERY CONNECTION.</small></div></header>
+    <section id="auth-view" class="auth-card">
+      <div class="eyebrow">WELCOME TO ORBITCHAT</div>
+      <h1>Your conversations,<br><span>in real time.</span></h1>
+      <p class="intro">Sign in or create an account to join the shared General room.</p>
+      <div class="tabs"><button id="login-tab" class="tab active" type="button">Log in</button><button id="register-tab" class="tab" type="button">Create account</button></div>
+      <form id="auth-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="e.g. OrbitUser01" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" placeholder="At least 8 characters" required>
+        <button id="auth-submit" class="primary" type="submit">Log in <span>→</span></button>
+        <p id="auth-error" class="error" role="alert"></p>
+      </form>
+      <div class="security-note">🔒 Passwords are stored as salted hashes. Your chat connection uses WebSockets.</div>
+    </section>
+
+    <section id="chat-view" class="chat-card hidden">
+      <header class="chat-head">
+        <div><div class="eyebrow">SHARED WORKSPACE</div><h2># General room</h2><p><i class="dot"></i><span id="connection-status">Connecting…</span></p></div>
+        <div class="account"><span id="current-user"></span><button id="logout" class="logout" type="button">Log out</button></div>
+      </header>
+      <div class="chat-layout">
+        <aside class="members"><div class="member-title">PEOPLE ONLINE <span id="online-count">0</span></div><div id="people"></div></aside>
+        <section class="conversation">
+          <div id="messages" class="messages"><div class="system">Welcome to the General room. Be respectful and enjoy the conversation.</div></div>
+          <form id="message-form" class="composer"><input id="message" maxlength="2000" autocomplete="off" placeholder="Write a message…" required><button type="submit" aria-label="Send message">➤</button></form>
+          <div id="chat-error" class="chat-error"></div>
+        </section>
+      </div>
+    </section>
+    <footer>ORBITCHAT · CSC 423 NETWORKING PROJECT</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

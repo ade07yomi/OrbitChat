@@ -1,0 +1,6 @@
+{
+  "name":"orbitchat-desktop","version":"1.0.0","description":"OrbitChat TCP desktop messenger","main":"main.js","author":"Veritas University CSC 423 Project","license":"MIT",
+  "scripts":{"start":"electron .","dist":"electron-builder --win nsis"},
+  "devDependencies":{"electron":"^35.0.0","electron-builder":"^26.0.12"},
+  "build":{"appId":"edu.veritas.orbitchat","productName":"OrbitChat","directories":{"output":"release"},"files":["main.js","preload.js","index.html","styles.css","renderer.js"],"win":{"target":"nsis"},"nsis":{"oneClick":false,"allowToChangeInstallationDirectory":true}}
+}

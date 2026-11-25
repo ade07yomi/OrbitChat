@@ -1,0 +1,19 @@
+node_modules/
+desktop/release/
+__pycache__/
+*.pyc
+server.log
+*.pcap
+*.pcapng
+*_results.csv
+
+# Local Python environment, secrets, and local database
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.sqlite
+*.sqlite3

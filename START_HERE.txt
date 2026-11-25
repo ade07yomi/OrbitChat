@@ -1,0 +1,18 @@
+ORBITCHAT — START HERE
+
+1) Install Python 3.10+ and Node.js 20+.
+2) Start the server: double-click scripts/start_server_windows.bat.
+3) Open desktop folder in PowerShell:
+      cd desktop
+      npm install
+      npm start
+4) Connect with username, host 127.0.0.1, port 5000.
+5) Launch a second client/app with a different username to test group chat.
+
+To build the Windows installer:
+      cd desktop
+      npm install
+      npm run dist
+
+See README.md and docs/ for complete setup, testing, Wireshark and cloud steps.
+The ZIP contains source and build configuration. The compiled .exe installer is built on Windows using the commands above.

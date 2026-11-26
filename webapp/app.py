@@ -87,12 +87,19 @@ def get_user_by_id(user_id):
 
 def require_same_origin(request: Request):
     origin = request.headers.get("origin")
-    if origin:
-        expected = f"{request.url.scheme}://{request.headers.get('host', '')}"
-        if origin.rstrip("/") != expected.rstrip("/"):
-            raise HTTPException(status_code=403, detail="Request origin was not accepted.")
 
+    allowed_origins = {
+        "https://web-production-f4c1c579.up.railway.app",
+        "http://127.0.0.1:8000",
+        "http://localhost:8000",
+    }
 
+    if origin and origin.rstrip("/") not in allowed_origins:
+        raise HTTPException(
+            status_code=403,
+            detail="Request origin was not accepted."
+        )
+        
 @app.on_event("startup")
 async def startup():
     init_db()

@@ -1,69 +1,604 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <title>OrbitChat — Browser Chat</title>
-  <link rel="stylesheet" href="/static/styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1220">
+
+    <title>OrbitChat | Connect Beyond Distance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/styles.css">
 </head>
+
 <body>
-  <main class="page">
-    <header class="brand"><div class="mark">O</div><div><strong>OrbitChat</strong><small>ONE ROOM. EVERY CONNECTION.</small></div></header>
-    <section id="auth-view" class="auth-card">
-      <div class="eyebrow">WELCOME TO ORBITCHAT</div>
-      <h1>Your conversations,<br><span>in real time.</span></h1>
-      <p class="intro">Sign in or create an account to join the shared General room.</p>
-      <div class="tabs"><button id="login-tab" class="tab active" type="button">Log in</button><button id="register-tab" class="tab" type="button">Create account</button></div>
-      <form id="auth-form">
-        <label for="username">Username</label>
-        <input id="username" name="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="e.g. OrbitUser01" required>
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" placeholder="At least 8 characters" required>
-        <button id="auth-submit" class="primary" type="submit">Log in <span>→</span></button>
-        <p id="auth-error" class="error" role="alert"></p>
-      </form>
-      <div class="security-note">🔒 Passwords are stored as salted hashes. Your chat connection uses WebSockets.</div>
-    </section>
 
-    <section id="chat-view" class="chat-card hidden">
-      <header class="chat-head">
-        <div><div class="eyebrow">SHARED WORKSPACE</div><h2># General room</h2><p><i class="dot"></i><span id="connection-status">Connecting…</span></p></div>
-        <div class="account"><span id="current-user"></span><button id="logout" class="logout" type="button">Log out</button></div>
-      </header>
-      <div class="chat-layout">
-        <aside class="members"><div class="member-title">PEOPLE ONLINE <span id="online-count">0</span></div><div id="people"></div></aside>
-        <section class="conversation">
-          <div id="call-panel" class="call-panel">
-            <span id="call-status">Voice calls are ready</span>
-            <button id="end-call" type="button" class="end-call hidden">
-              End call
-            </button>
-          </div>
-          
-          <div id="incoming-call-panel" class="incoming-call-panel hidden">
-            <div>
-              <strong>Incoming voice call</strong>
-              <p id="incoming-caller">Someone is calling you...</p>
+    <!-- =========================================
+         AUTHENTICATION VIEW
+    ========================================== -->
+
+    <main id="auth-view" class="auth-view">
+
+        <section class="auth-visual">
+
+            <div class="auth-brand">
+                <div class="brand-symbol">O</div>
+                <span>Orbit<span class="brand-accent">Chat</span></span>
             </div>
-            
-            <div class="incoming-call-actions">
-              <button id="accept-call" type="button">Accept</button>
-              <button id="reject-call" type="button">Reject</button>
+
+            <div class="auth-visual-content">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    YOUR SPACE TO CONNECT
+                </div>
+
+                <h1>
+                    Conversations<br>
+                    without <span>boundaries.</span>
+                </h1>
+
+                <p>
+                    A simpler way to communicate, collaborate
+                    and stay connected with the people who matter.
+                </p>
+
+                <div class="visual-orbit">
+                    <div class="orbit-ring orbit-ring-one"></div>
+                    <div class="orbit-ring orbit-ring-two"></div>
+                    <div class="orbit-center">O</div>
+
+                    <div class="orbit-node node-one">A</div>
+                    <div class="orbit-node node-two">B</div>
+                    <div class="orbit-node node-three">C</div>
+                </div>
+
             </div>
-          </div>
 
-          
-          <audio id="remote-audio" autoplay playsinline></audio>
+            <div class="auth-footer">
+                <span>Designed for meaningful connections.</span>
+                <span>OrbitChat © 2026</span>
+            </div>
 
-          <div id="messages" class="messages"><div class="system">Welcome to the General room. Be respectful and enjoy the conversation.</div></div>
-          <form id="message-form" class="composer"><input id="message" maxlength="2000" autocomplete="off" placeholder="Write a message…" required><button type="submit" aria-label="Send message">➤</button></form>
-          <div id="chat-error" class="chat-error"></div>
         </section>
-      </div>
+
+
+        <section class="auth-form-side">
+
+            <div class="auth-mobile-brand">
+                <div class="brand-symbol">O</div>
+                <span>Orbit<span class="brand-accent">Chat</span></span>
+            </div>
+
+            <div class="auth-card">
+
+                <div class="auth-heading">
+                    <span class="section-kicker">WELCOME TO ORBITCHAT</span>
+
+                    <h2>Let's get you connected.</h2>
+
+                    <p>
+                        Sign in to continue your conversations
+                        or create an account to get started.
+                    </p>
+                </div>
+
+
+                <div class="auth-tabs">
+
+                    <button
+                        type="button"
+                        id="login-tab"
+                        class="auth-tab active"
+                    >
+                        Sign in
+                    </button>
+
+                    <button
+                        type="button"
+                        id="register-tab"
+                        class="auth-tab"
+                    >
+                        Create account
+                    </button>
+
+                </div>
+
+
+                <form id="auth-form" class="auth-form">
+
+                    <div class="form-field">
+
+                        <label for="username">Username</label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            minlength="3"
+                            maxlength="20"
+                            autocomplete="username"
+                            required
+                        >
+
+                        <span class="field-hint">
+                            3–20 characters, letters, numbers or underscores.
+                        </span>
+
+                    </div>
+
+
+                    <div class="form-field">
+
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            minlength="8"
+                            maxlength="128"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div id="auth-error" class="error-message" hidden></div>
+
+
+                    <button
+                        type="submit"
+                        id="auth-submit"
+                        class="primary-button auth-submit"
+                    >
+                        Sign in
+                    </button>
+
+                </form>
+
+
+                <div class="auth-security">
+                    <span class="security-icon">◇</span>
+
+                    <span>
+                        Your conversations are protected by
+                        authenticated connections.
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         CHAT APPLICATION
+    ========================================== -->
+
+    <main id="chat-view" class="app-shell" hidden>
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-symbol">O</div>
+
+                <span>Orbit<span class="brand-accent">Chat</span></span>
+
+            </div>
+
+
+            <div class="sidebar-section-label">
+                WORKSPACE
+            </div>
+
+
+            <div class="workspace-item active">
+                <span class="workspace-icon">▦</span>
+                <span>General chat</span>
+                <span class="workspace-indicator"></span>
+            </div>
+
+
+            <div class="sidebar-divider"></div>
+
+
+            <div class="members-heading">
+
+                <div>
+                    <span class="sidebar-section-label">PEOPLE</span>
+                    <span class="member-count" id="online-count">0</span>
+                </div>
+
+                <span class="online-indicator">
+                    <span></span>
+                    LIVE
+                </span>
+
+            </div>
+
+
+            <div id="people" class="people-list">
+
+                <div class="empty-people">
+                    No other users online
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="profile-card">
+
+                    <div class="profile-avatar" id="profile-avatar">O</div>
+
+                    <div class="profile-info">
+                        <strong id="current-user">User</strong>
+                        <span>Active account</span>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="logout"
+                        class="logout-button"
+                        title="Sign out"
+                        aria-label="Sign out"
+                    >
+                        ↗
+                    </button>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CHAT AREA -->
+
+        <section class="main-workspace">
+
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div class="topbar-title">
+
+                    <div class="mobile-brand">
+                        <div class="brand-symbol">O</div>
+                        <span>Orbit<span class="brand-accent">Chat</span></span>
+                    </div>
+
+                    <div class="desktop-chat-heading">
+                        <span class="breadcrumb">WORKSPACE / GENERAL</span>
+                        <h2>General chat</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <div class="connection-pill">
+                        <span class="connection-dot"></span>
+                        <span id="connection-status">Connecting...</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CHAT CONTENT -->
+
+            <div class="chat-layout">
+
+
+                <!-- MESSAGES -->
+
+                <section class="conversation">
+
+                    <div class="conversation-intro">
+
+                        <div class="conversation-icon">#</div>
+
+                        <div>
+                            <h3>Welcome to General</h3>
+
+                            <p>
+                                This is your shared space.
+                                Start a conversation with everyone online.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="messages"
+                        class="messages-container"
+                        aria-live="polite"
+                    >
+
+                        <div class="empty-chat">
+                            <div class="empty-chat-icon">✦</div>
+
+                            <h3>Your conversation starts here.</h3>
+
+                            <p>
+                                Send a message to begin chatting
+                                with people in your workspace.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div id="chat-error" class="chat-error" hidden></div>
+
+
+                    <!-- MESSAGE COMPOSER -->
+
+                    <form id="message-form" class="message-composer">
+
+                        <div class="composer-inner">
+
+                            <input
+                                type="text"
+                                id="message"
+                                name="message"
+                                placeholder="Write a message..."
+                                maxlength="2000"
+                                autocomplete="off"
+                            >
+
+                            <button
+                                type="submit"
+                                class="send-button"
+                                aria-label="Send message"
+                                title="Send message"
+                            >
+                                <span>Send</span>
+                                <span class="send-arrow">➤</span>
+                            </button>
+
+                        </div>
+
+                        <div class="composer-hint">
+                            <span>Messages are shared with everyone online.</span>
+                            <span>Enter to send</span>
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- RIGHT INFORMATION PANEL -->
+
+                <aside class="info-panel">
+
+                    <div class="info-panel-heading">
+                        <span class="sidebar-section-label">QUICK ACCESS</span>
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <div class="info-card-icon">◉</div>
+
+                        <h3>Voice calls</h3>
+
+                        <p>
+                            Select someone from the people list
+                            to start a private audio conversation.
+                        </p>
+
+                        <div class="info-card-status">
+                            <span></span>
+                            Audio calling available
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-note">
+
+                        <div class="info-note-icon">✧</div>
+
+                        <div>
+                            <strong>Stay connected</strong>
+
+                            <p>
+                                Keep your conversations flowing
+                                with real-time messaging and voice.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-panel-footer">
+                        ORBITCHAT · CONNECTED
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         ACTIVE CALL PANEL
+    ========================================== -->
+
+    <section
+        id="call-panel"
+        class="call-panel"
+        hidden
+        aria-live="polite"
+    >
+
+        <div class="call-panel-card">
+
+            <div class="call-topline">
+
+                <span class="call-live-label">
+                    <span></span>
+                    VOICE CALL
+                </span>
+
+                <span id="call-state" class="call-state">
+                    Calling
+                </span>
+
+            </div>
+
+
+            <div class="call-person">
+
+                <div id="call-avatar" class="call-avatar">
+                    O
+                </div>
+
+                <h2 id="call-partner">Participant</h2>
+
+                <p id="call-status">Calling...</p>
+
+                <div id="call-duration" class="call-duration">
+                    00:00
+                </div>
+
+            </div>
+
+
+            <div class="call-controls">
+
+                <button
+                    type="button"
+                    id="mute-call"
+                    class="call-control-button mute-control"
+                    aria-pressed="false"
+                >
+                    <span class="control-icon">♩</span>
+                    <span>Mute</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    id="cancel-call"
+                    class="call-control-button end-control"
+                    hidden
+                >
+                    <span class="control-icon">×</span>
+                    <span>Cancel</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    id="end-call"
+                    class="call-control-button end-control"
+                >
+                    <span class="control-icon">×</span>
+                    <span>End call</span>
+                </button>
+
+            </div>
+
+        </div>
+
     </section>
-    <footer>ORBITCHAT · CSC 423 NETWORKING PROJECT</footer>
-  </main>
-  <script src="/static/app.js"></script>
+
+
+    <!-- =========================================
+         INCOMING CALL PANEL
+    ========================================== -->
+
+    <section
+        id="incoming-call-panel"
+        class="incoming-call-panel"
+        hidden
+        aria-live="assertive"
+    >
+
+        <div class="incoming-call-card">
+
+            <div class="incoming-call-label">
+                <span class="incoming-pulse"></span>
+                INCOMING VOICE CALL
+            </div>
+
+
+            <div class="incoming-avatar" id="incoming-avatar">
+                O
+            </div>
+
+
+            <h2 id="incoming-caller">Someone</h2>
+
+            <p>is calling you...</p>
+
+
+            <div class="incoming-call-actions">
+
+                <button
+                    type="button"
+                    id="reject-call"
+                    class="incoming-action reject-action"
+                >
+                    <span>×</span>
+                    Decline
+                </button>
+
+
+                <button
+                    type="button"
+                    id="accept-call"
+                    class="incoming-action accept-action"
+                >
+                    <span>✓</span>
+                    Accept
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REMOTE AUDIO -->
+
+    <audio
+        id="remote-audio"
+        autoplay
+        playsinline
+    ></audio>
+
+
+    <!-- APPLICATION SCRIPT -->
+
+    <script src="/static/app.js" defer></script>
+
 </body>
 </html>

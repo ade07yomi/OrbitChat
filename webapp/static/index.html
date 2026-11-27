@@ -34,6 +34,28 @@
       <div class="chat-layout">
         <aside class="members"><div class="member-title">PEOPLE ONLINE <span id="online-count">0</span></div><div id="people"></div></aside>
         <section class="conversation">
+          <div id="call-panel" class="call-panel">
+            <span id="call-status">Voice calls are ready</span>
+            <button id="end-call" type="button" class="end-call hidden">
+              End call
+            </button>
+          </div>
+          
+          <div id="incoming-call-panel" class="incoming-call-panel hidden">
+            <div>
+              <strong>Incoming voice call</strong>
+              <p id="incoming-caller">Someone is calling you...</p>
+            </div>
+            
+            <div class="incoming-call-actions">
+              <button id="accept-call" type="button">Accept</button>
+              <button id="reject-call" type="button">Reject</button>
+            </div>
+          </div>
+
+          
+          <audio id="remote-audio" autoplay playsinline></audio>
+
           <div id="messages" class="messages"><div class="system">Welcome to the General room. Be respectful and enjoy the conversation.</div></div>
           <form id="message-form" class="composer"><input id="message" maxlength="2000" autocomplete="off" placeholder="Write a message…" required><button type="submit" aria-label="Send message">➤</button></form>
           <div id="chat-error" class="chat-error"></div>

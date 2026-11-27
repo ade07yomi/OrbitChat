@@ -242,3 +242,4 @@ async def websocket_chat(ws: WebSocket):
             active.pop(username, None)
             await broadcast({"type": "system", "message": f"{username} left the room"})
             await send_users()
+
